@@ -1,5 +1,12 @@
 This guide assumes you have git, Java, and an IDE set up, and that you have already set up [Bridge Server](https://github.com/Sage-Bionetworks/BridgePF/wiki/bootstrap). This guide also assumes you know how to set up Bridge accounts and Synapse accounts and that you know how to use AWS.
 
+# Create Synapse Account
+
+1. Go to the [Synapse website](https://www.synapse.org/), click on "Register" and follow the instructions.
+2. Take the Synapse quiz. This can be found on the [Synapse home page](https://www.synapse.org/), under Governance. Click on "Become a Certified User" and follow the instructions.
+3. Go to your Synapse profile page. Note your user name and principal ID. The principal ID is in the URL (and is not anywhere on the page). It looks something like 3323830.
+4. Click on the Settings tab and scroll down to Synapse API Key. Click "Show API Key" and copy this key down somewhere safe. You will need this to configure Bridge Exporter in a later step.
+
 # Configuration Files
 
 In your home directory, you'll need to set up two files: **bridge-sdk.properties** and **BridgeExporter.conf**.
