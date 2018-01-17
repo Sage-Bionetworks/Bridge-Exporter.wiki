@@ -4,10 +4,8 @@ This doc assumes you have Bridge Server up and running locally, know how to crea
 
 You need to create a Synapse project to export data to.
 
-1. Create a Synapse account, if you haven't already done so. Go to the [Synapse website](https://www.synapse.org/), click on "Register" and follow the instructions.
-2. If you haven't already done so, take the Synapse quiz. This can be found on the [Synapse home page](https://www.synapse.org/), under Governance. Click on "Become a Certified User" and follow the instructions.
-3. From your Synapse profile page, click on "Create a New Project" and fill out a unique and descriptive project name. Note the Synapse project ID, which should be in the URL and near the top-left of the page. It should look like "syn4727563".
-4. Optionally, create a Synapse team. Also from your Synapse profile page, click on the "Teams" tab, click on "Create a New Team", and fill out a unique and descriptive team name. Note the Team ID, which is in the URL (but not anywhere on the page). It should look like 3325691.
+1. From your Synapse profile page, click on "Create a New Project" and fill out a unique and descriptive project name. Note the Synapse project ID, which should be in the URL and near the top-left of the page. It should look like "syn4727563".
+2. Optionally, create a Synapse team. Also from your Synapse profile page, click on the "Teams" tab, click on "Create a New Team", and fill out a unique and descriptive team name. Note the Team ID, which is in the URL (but not anywhere on the page). It should look like 3325691.
 
 # Configure your Bridge Study
 
