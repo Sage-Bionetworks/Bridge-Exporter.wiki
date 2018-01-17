@@ -29,6 +29,8 @@ Your BridgeExporter.conf should look like
 * _bridge.worker.study_, _bridge.worker.email_, and _bridge.worker.password_ should match the account credentials of the Bridge Worker account. By convention, this is in the api study. This account needs to have the WORKER role.
 * _synapse.user_, _synapse.api.key_, and _synapse.principal.id_ should match the Synapse account you use to export data.
 * _local.exporter.ddb.prefix_ is in the form "(env)-(user)-". For example, if env is "local" and user is "DwayneJeng", then the DDB prefix is "local-DwayneJeng-". Note the trailing dash. By convention, this should match your bridge.env and bridge.user parameters, but it's not required to.
+* Optionally, you can override _local.attachment.bucket_ if your Bridge Server also overrides the attachment bucket.
+* Optionally, you can override _local.exporter.request.sqs.queue.url_ to isolate your instance of the Bridge Exporter from any other developer's local instance.
 
 # AWS Credentials
 
