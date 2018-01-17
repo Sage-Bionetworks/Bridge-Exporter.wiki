@@ -26,21 +26,19 @@ For general purpose upload and health data documentation, see [Bridge docs](http
 1. Make sure Bridge Server is running locally, as well as any pre-reqs such as MySQL and Redis.
 2. Create schemas. The fastest way to do this is to run the [Bridge Integration Tests](https://github.com/Sage-Bionetworks/BridgeIntegrationTests). To save time, running just `mvn test -Dtest=org.sagebionetworks.bridge.sdk.integration.HealthDataTest`.
 3. If you don't already have a consented user account in your Bridge Server env, create one now.
-4. Using an HTTP tool such as [Postman](https://www.getpostman.com/), send the following request to Bridge, `POST http://localhost:9000/v3/healthdata`.
+4. Using an HTTP tool such as [Postman](https://www.getpostman.com/), send the following request to Bridge, `POST http://localhost:9000/v3/healthdata`:
 
-The request should look like:
-
-    {
-      "appVersion" : "version 1.0.0, build 1",
-      "createdOn":"2018-01-16T16:22:04.656-0800",
-      "phoneInfo" : "Postman",
-      "schemaId":"health-data-integ-test-schema",
-      "schemaRevision":1,
-      "data":{
-        "foo":"any short string",
-        "bar":"This will become an attachment"
-      }
-    }
+        {
+          "appVersion" : "version 1.0.0, build 1",
+          "createdOn":"2018-01-16T16:22:04.656-0800",
+          "phoneInfo" : "Postman",
+          "schemaId":"health-data-integ-test-schema",
+          "schemaRevision":1,
+          "data":{
+            "foo":"any short string",
+            "bar":"This will become an attachment"
+          }
+        }
 
 Assuming this request is successful, this will create test data in your Bridge Server env.
 
@@ -48,16 +46,14 @@ Assuming this request is successful, this will create test data in your Bridge S
 
 1. Ensure that Bridge Server (and its pre-reqs such as MySQL and Redis) are running.
 2. In your Bridge-Exporter project root, run `mvn spring-boot:run`. This will start the Bridge Exporter. When you see `Started AppInitializer in 5.431 seconds` (or something similar), your Bridge Exporter is ready to run.
-3. In the AWS console, go to Simple Queue Service (SQS), select the queue your Bridge Exporter reads from.
+3. In the AWS console, go to Simple Queue Service (SQS), select the queue your Bridge Exporter reads from, and send the following message:
 
-Send the following message:
-
-    {
-      "endDateTime":"2018-01-17T17:00:00-0800",
-      "useLastExportTime":true,
-      "studyWhitelist":["api"],
-      "tag":"some description about the Export job you're running"
-    }
+        {
+          "endDateTime":"2018-01-17T17:00:00-0800",
+          "useLastExportTime":true,
+          "studyWhitelist":["api"],
+          "tag":"some description about the Export job you're running"
+        }
 
 where endDateTime is some time after when you uploaded data to Bridge. This will export all data from the last time you exported data in this study until the specified endDateTime. If you have never exported data from this study before, the default start will be the beginning of the previous day.
 
